@@ -1,0 +1,237 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAZIZ AI</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #020805;
+    color: #00ff66;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+canvas {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 750px;
+    padding: 35px;
+    background: rgba(0, 15, 7, 0.94);
+    border: 1px solid #00ff66;
+    border-radius: 18px;
+    box-shadow: 0 0 30px #00ff6633;
+    text-align: center;
+}
+
+h1 {
+    font-size: 42px;
+    text-shadow: 0 0 15px #00ff66;
+    letter-spacing: 5px;
+}
+
+p {
+    color: #9affb9;
+}
+
+input {
+    width: 75%;
+    padding: 15px;
+    background: #06150b;
+    border: 1px solid #00ff66;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+button {
+    padding: 15px 22px;
+    background: #00ff66;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: white;
+    box-shadow: 0 0 20px #00ff66;
+}
+
+#chat {
+    margin-top: 25px;
+    max-height: 300px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+#chat p {
+    padding: 12px;
+    border-radius: 10px;
+    margin: 10px 0;
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+#chat p:nth-child(odd) {
+    border: 1px solid #00ff66;
+    background: #002b12;
+}
+
+#chat p:nth-child(even) {
+    border: 1px solid #00ff66;
+    background: #06150b;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+    <h1>LAZIZ AI</h1>
+
+    <p>WELCOME TO THE FUTURE</p>
+
+    <p>Твой персональный AI Assistant</p>
+
+    <input id="question" placeholder="Напиши сообщение...">
+
+    <button onclick="sendMessage()">SEND</button>
+
+    <div id="chat"></div>
+
+<button onclick="clearChat()">CLEAR CHAT</button>
+
+</div>
+
+<script>
+
+async function sendMessage() {
+    const input = document.getElementById("question");
+    const chat = document.getElementById("chat");
+    const question = input.value.trim();
+
+    if (!question) return;
+
+    const userMessage = document.createElement("p");
+    userMessage.style.color = "#00ff66";
+    userMessage.textContent = "YOU: " + question;
+    chat.appendChild(userMessage);
+
+    input.value = "";
+
+    const loading = document.createElement("p");
+    loading.style.color = "white";
+    loading.textContent = "LAZIZ AI: Думаю...";
+    chat.appendChild(loading);
+
+    chat.scrollTop = chat.scrollHeight;
+
+    try {
+        const response = await fetch("/chat", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ message: question })
+        });
+
+        const data = await response.json();
+        loading.remove();
+
+        const aiMessage = document.createElement("p");
+        aiMessage.style.color = "white";
+        aiMessage.textContent = response.ok
+            ? "LAZIZ AI: " + data.reply
+            : "LAZIZ AI: " + data.error;
+
+        chat.appendChild(aiMessage);
+
+    } catch (error) {
+        loading.textContent =
+            "LAZIZ AI: Не удалось подключиться к серверу.";
+    }
+
+    chat.scrollTop = chat.scrollHeight;
+}
+document.getElementById("question").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+function clearChat() {
+    document.getElementById("chat").innerHTML = "";
+}
+
+
+// Matrix animation
+const canvas = document.getElementById("matrix");
+const ctx = canvas.getContext("2d");
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+window.addEventListener("resize", resize);
+
+const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const fontSize = 16;
+let drops = [];
+
+function setup() {
+    const columns = Math.ceil(canvas.width / fontSize);
+    drops = Array(columns).fill(1);
+}
+
+setup();
+window.addEventListener("resize", setup);
+
+function draw() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.08)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#00ff66";
+    ctx.font = fontSize + "px monospace";
+
+    drops.forEach((y, i) => {
+        const char = chars[Math.floor(Math.random() * chars.length)];
+
+        ctx.fillText(char, i * fontSize, y * fontSize);
+
+        if (y * fontSize > canvas.height && Math.random() > 0.975) {
+            drops[i] = 0;
+        }
+
+        drops[i]++;
+    });
+}
+
+setInterval(draw, 45);
+
+</script>
+
+</body>
+</html>
+
