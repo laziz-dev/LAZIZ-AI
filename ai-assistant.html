@@ -125,6 +125,52 @@ button:hover {
 </div>
 
 <script>
+const CHAT_HISTORY_KEY = "laziz_ai_history";
+
+// Сохраняем сообщения
+function saveChatHistory() {
+    const chat = document.getElementById("chat");
+
+    const messages = Array.from(chat.querySelectorAll("p")).map(p => ({
+        text: p.textContent,
+        color: p.style.color || "white"
+    }));
+
+    localStorage.setItem(
+        CHAT_HISTORY_KEY,
+        JSON.stringify(messages)
+    );
+}
+
+// Загружаем сообщения
+function loadChatHistory() {
+    const chat = document.getElementById("chat");
+
+    try {
+        const messages = JSON.parse(
+            localStorage.getItem(CHAT_HISTORY_KEY) || "[]"
+        );
+
+        messages.forEach(message => {
+            const p = document.createElement("p");
+            p.textContent = message.text;
+            p.style.color = message.color;
+            chat.appendChild(p);
+        });
+
+        chat.scrollTop = chat.scrollHeight;
+
+    } catch (error) {
+        console.error("Ошибка истории чата:", error);
+    }
+}
+
+// Загружаем историю при открытии сайта
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", loadChatHistory);
+} else {
+    loadChatHistory();
+}
 
 async function sendMessage() {
     const input = document.getElementById("question");
@@ -166,10 +212,12 @@ async function sendMessage() {
             : "LAZIZ AI: " + data.error;
 
         chat.appendChild(aiMessage);
+        saveChatHistory();
 
     } catch (error) {
         loading.textContent =
             "LAZIZ AI: Не удалось подключиться к серверу.";
+            saveChatHistory();
     }
 
     chat.scrollTop = chat.scrollHeight;
@@ -181,6 +229,7 @@ document.getElementById("question").addEventListener("keydown", function(event) 
 });
 function clearChat() {
     document.getElementById("chat").innerHTML = "";
+    localStorage.removeItem(CHAT_HISTORY_KEY);
 }
 
 
