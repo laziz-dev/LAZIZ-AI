@@ -4,18 +4,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050b08">
-<title>LAZIZ AI</title>
+<meta name="theme-color" content="#040B07">
+<title>LAZIZ AI 3.0</title>
 
 <style>
 :root {
-    --bg: #050b08;
-    --panel: #0a1510;
-    --panel2: #0e1d15;
+    --bg: #040b07;
+    --panel: #09150e;
+    --panel2: #102219;
     --green: #00ff66;
-    --green-soft: #a0ffc0;
     --text: #e8fff0;
-    --muted: #789383;
+    --muted: #829b8b;
     --border: rgba(0,255,102,.18);
 }
 
@@ -45,8 +44,8 @@ button {
     inset: 0;
     width: 100%;
     height: 100%;
-    opacity: .22;
     z-index: 0;
+    opacity: .18;
     pointer-events: none;
 }
 
@@ -54,16 +53,15 @@ button {
     position: relative;
     z-index: 1;
     display: grid;
-    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-columns: 265px 1fr;
     width: min(1450px, calc(100% - 32px));
-    height: min(900px, calc(100vh - 32px));
-    min-height: 500px;
+    height: calc(100vh - 32px);
     margin: 16px auto;
-    background: rgba(5,13,8,.96);
+    background: rgba(5,13,8,.97);
     border: 1px solid var(--border);
     border-radius: 18px;
     overflow: hidden;
-    box-shadow: 0 0 55px rgba(0,255,102,.07);
+    box-shadow: 0 0 45px rgba(0,255,102,.07);
 }
 
 /* SIDEBAR */
@@ -72,7 +70,7 @@ button {
     display: flex;
     flex-direction: column;
     padding: 23px 16px;
-    background: rgba(8,20,13,.98);
+    background: var(--panel);
     border-right: 1px solid var(--border);
     min-width: 0;
 }
@@ -81,7 +79,7 @@ button {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 4px 5px 25px;
+    padding-bottom: 25px;
 }
 
 .brand-logo {
@@ -92,39 +90,36 @@ button {
     color: #001b0a;
     background: var(--green);
     border-radius: 12px;
-    font-weight: 900;
     font-size: 17px;
-    box-shadow: 0 0 20px rgba(0,255,102,.22);
+    font-weight: 900;
 }
 
 .brand-name {
     color: var(--green);
-    font-size: 20px;
+    font-size: 19px;
     font-weight: 900;
     letter-spacing: 2px;
 }
 
 .brand-sub {
     color: var(--muted);
-    font-size: 10px;
+    font-size: 9px;
     margin-top: 5px;
-    letter-spacing: 2px;
+    letter-spacing: 1.5px;
 }
 
 .new-chat {
-    width: 100%;
     padding: 14px;
-    background: var(--green);
+    width: 100%;
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
+    background: var(--green);
     color: #001b0a;
-    font-weight: 800;
-    transition: .2s;
+    font-weight: bold;
 }
 
 .new-chat:hover {
-    box-shadow: 0 0 20px rgba(0,255,102,.3);
-    transform: translateY(-1px);
+    box-shadow: 0 0 18px #00ff6655;
 }
 
 .section-label {
@@ -132,7 +127,6 @@ button {
     color: var(--muted);
     font-size: 10px;
     letter-spacing: 2px;
-    font-weight: bold;
 }
 
 .history {
@@ -143,19 +137,18 @@ button {
 
 .history-item {
     display: flex;
-    align-items: center;
-    gap: 5px;
+    gap: 4px;
     margin-bottom: 6px;
 }
 
 .history-open {
     flex: 1;
     min-width: 0;
-    padding: 11px 10px;
+    padding: 11px;
     background: transparent;
     border: 1px solid transparent;
     border-radius: 8px;
-    color: #a8c4b2;
+    color: #aac5b3;
     text-align: left;
     white-space: nowrap;
     overflow: hidden;
@@ -165,40 +158,37 @@ button {
 
 .history-open:hover,
 .history-open.active {
+    color: var(--green);
     background: var(--panel2);
     border-color: var(--border);
-    color: var(--green);
 }
 
 .history-delete {
-    padding: 8px;
+    padding: 7px;
     color: var(--muted);
     background: transparent;
     border: none;
-    border-radius: 6px;
 }
 
 .history-delete:hover {
-    color: #ff6b6b;
-    background: #281313;
+    color: #ff7777;
 }
 
 .sidebar-footer {
+    padding-top: 16px;
     border-top: 1px solid var(--border);
-    padding-top: 17px;
     color: var(--muted);
-    font-size: 11px;
-    display: flex;
-    gap: 8px;
-    align-items: center;
+    font-size: 10px;
 }
 
 .status-dot {
+    display: inline-block;
     width: 8px;
     height: 8px;
+    margin-right: 7px;
     border-radius: 50%;
     background: var(--green);
-    box-shadow: 0 0 9px var(--green);
+    box-shadow: 0 0 8px var(--green);
 }
 
 /* MAIN */
@@ -206,8 +196,8 @@ button {
 .main {
     display: flex;
     flex-direction: column;
-    min-width: 0;
     min-height: 0;
+    min-width: 0;
 }
 
 .topbar {
@@ -216,15 +206,14 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 25px;
+    padding: 0 24px;
     border-bottom: 1px solid var(--border);
-    background: rgba(8,19,12,.8);
+    background: rgba(8,19,12,.9);
 }
 
 .top-title {
     font-size: 15px;
     font-weight: bold;
-    letter-spacing: .7px;
 }
 
 .top-subtitle {
@@ -233,18 +222,12 @@ button {
     margin-top: 4px;
 }
 
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
 .top-button {
+    padding: 9px 12px;
     color: #b6d3c0;
     background: var(--panel2);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 9px 12px;
     font-size: 11px;
 }
 
@@ -263,116 +246,105 @@ button {
     flex: 1;
     min-height: 0;
     overflow-y: auto;
-    padding: 30px clamp(16px, 5vw, 75px);
-    scroll-behavior: smooth;
+    padding: 30px clamp(16px,5vw,75px);
 }
 
 .welcome {
     min-height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
     text-align: center;
-    padding: 20px 0;
 }
 
 .welcome-icon {
-    width: 76px;
-    height: 76px;
+    width: 75px;
+    height: 75px;
     display: grid;
     place-items: center;
-    border-radius: 24px;
+    margin-bottom: 23px;
     border: 1px solid var(--green);
+    border-radius: 23px;
     color: var(--green);
+    background: rgba(0,255,102,.07);
     font-size: 32px;
-    background: rgba(0,255,102,.06);
-    box-shadow: 0 0 35px rgba(0,255,102,.1);
-    margin-bottom: 24px;
+    box-shadow: 0 0 30px #00ff6622;
 }
 
 .welcome h1 {
-    font-size: clamp(25px, 4vw, 37px);
-    margin: 0;
     color: var(--green);
-    letter-spacing: 1px;
+    font-size: clamp(25px,4vw,36px);
+    margin: 0;
 }
 
 .welcome p {
+    max-width: 400px;
     color: var(--muted);
-    font-size: 14px;
+    font-size: 13px;
     line-height: 1.7;
-    max-width: 390px;
-    margin: 13px 0 28px;
+    margin: 13px 0 26px;
 }
 
 .suggestions {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2,minmax(0,1fr));
     gap: 10px;
-    width: min(530px, 100%);
+    width: min(530px,100%);
 }
 
 .suggestion {
-    text-align: left;
     padding: 16px;
-    background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 11px;
+    background: var(--panel);
+    text-align: left;
     color: var(--text);
-    transition: .2s;
 }
 
 .suggestion:hover {
     border-color: var(--green);
-    background: #102319;
-    transform: translateY(-2px);
+    background: var(--panel2);
 }
 
 .suggestion strong {
-    color: var(--green);
-    font-size: 13px;
     display: block;
+    color: var(--green);
+    font-size: 12px;
     margin-bottom: 7px;
 }
 
 .suggestion span {
-    font-size: 11px;
     color: var(--muted);
+    font-size: 11px;
 }
 
 .messages {
-    width: 100%;
     max-width: 850px;
+    width: 100%;
     margin: 0 auto;
 }
 
 .message {
     display: flex;
     gap: 13px;
-    margin: 0 0 26px;
-    animation: appear .25s ease;
+    margin-bottom: 25px;
+    animation: appear .2s ease;
 }
 
 @keyframes appear {
-    from {
-        opacity: 0;
-        transform: translateY(8px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .avatar {
-    width: 34px;
-    height: 34px;
+    width: 35px;
+    height: 35px;
     flex-shrink: 0;
     display: grid;
     place-items: center;
     border-radius: 10px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 900;
 }
 
@@ -388,13 +360,13 @@ button {
 }
 
 .message.error .avatar {
-    background: #3a1919;
+    background: #351717;
     color: #ff7777;
 }
 
 .message-body {
-    flex: 1;
     min-width: 0;
+    flex: 1;
 }
 
 .message-meta {
@@ -405,58 +377,58 @@ button {
 }
 
 .message-name {
+    color: var(--green);
     font-size: 12px;
     font-weight: bold;
-    color: var(--green);
 }
 
 .message-time {
-    font-size: 10px;
     color: var(--muted);
+    font-size: 10px;
 }
 
-.copy-button {
+.action-button {
     margin-left: auto;
     color: var(--muted);
     background: transparent;
     border: none;
-    font-size: 10px;
+    font-size: 12px;
+    padding: 4px;
 }
 
-.copy-button:hover {
+.action-button:hover {
     color: var(--green);
 }
 
 .message-text {
-    color: #d9eee0;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+    border-radius: 0 12px 12px 12px;
+    background: var(--panel);
+    color: #dcf1e3;
     font-size: 14px;
     line-height: 1.75;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 0 12px 12px 12px;
-    padding: 14px 16px;
 }
 
 .message.error .message-text {
-    border-color: rgba(255,100,100,.3);
     color: #ffaaaa;
+    border-color: #743030;
 }
 
 .typing {
     display: flex;
-    align-items: center;
     gap: 5px;
-    padding: 7px 0;
+    padding: 8px 0;
 }
 
 .typing span {
     width: 7px;
     height: 7px;
-    background: var(--green);
     border-radius: 50%;
-    animation: pulse 1s infinite alternate;
+    background: var(--green);
+    animation: pulse .6s infinite alternate;
 }
 
 .typing span:nth-child(2) {
@@ -468,34 +440,33 @@ button {
 }
 
 @keyframes pulse {
-    from { opacity: .25; transform: translateY(0); }
-    to { opacity: 1; transform: translateY(-4px); }
+    to { opacity: .25; transform: translateY(-4px); }
 }
 
 /* INPUT */
 
 .composer-wrap {
-    padding: 16px clamp(15px, 5vw, 75px) 13px;
+    flex-shrink: 0;
+    padding: 15px clamp(14px,5vw,75px) 12px;
     border-top: 1px solid var(--border);
-    background: rgba(7,17,11,.94);
+    background: rgba(7,17,11,.95);
 }
 
 .composer {
     max-width: 850px;
-    margin: 0 auto;
+    margin: auto;
     display: flex;
     align-items: flex-end;
-    gap: 10px;
+    gap: 9px;
     padding: 10px 11px 10px 16px;
     background: #0b1a11;
     border: 1px solid rgba(0,255,102,.3);
     border-radius: 13px;
-    transition: .2s;
 }
 
 .composer:focus-within {
     border-color: var(--green);
-    box-shadow: 0 0 18px rgba(0,255,102,.08);
+    box-shadow: 0 0 15px #00ff6618;
 }
 
 #question {
@@ -503,7 +474,7 @@ button {
     min-width: 0;
     max-height: 130px;
     resize: none;
-    padding: 7px 0;
+    padding: 9px 0;
     border: none;
     outline: none;
     background: transparent;
@@ -516,43 +487,23 @@ button {
     color: #688273;
 }
 
+.mic-button,
 .send-button {
     width: 43px;
     height: 43px;
     flex-shrink: 0;
-    border: none;
     border-radius: 10px;
-    color: #001b0a;
-    background: var(--green);
-    font-size: 18px;
-    font-weight: bold;
-}
-
-.send-button:hover {
-    background: white;
-    box-shadow: 0 0 15px rgba(0,255,102,.3);
-}
-
-.send-button:disabled {
-    opacity: .35;
-    cursor: not-allowed;
-    box-shadow: none;
-
-    .mic-button {
-    width: 43px;
-    height: 43px;
-    flex-shrink: 0;
-    border: 1px solid rgba(0,255,102,.35);
-    border-radius: 10px;
-    background: #102319;
-    color: #00ff66;
     font-size: 19px;
-    cursor: pointer;
+}
+
+.mic-button {
+    border: 1px solid rgba(0,255,102,.35);
+    background: #102319;
+    color: var(--green);
 }
 
 .mic-button:hover {
     background: #173c25;
-    box-shadow: 0 0 12px #00ff6633;
 }
 
 .mic-button.recording {
@@ -568,16 +519,30 @@ button {
 }
 
 @keyframes micPulse {
-    from { box-shadow: 0 0 3px #ff4545; }
     to { box-shadow: 0 0 18px #ff4545; }
 }
+
+.send-button {
+    border: none;
+    background: var(--green);
+    color: #001b0a;
+    font-weight: bold;
+}
+
+.send-button:hover {
+    background: white;
+}
+
+.send-button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
 }
 
 .input-hint {
-    max-width: 850px;
     margin: 10px auto 0;
-    text-align: center;
+    max-width: 850px;
     color: #607a69;
+    text-align: center;
     font-size: 10px;
 }
 
@@ -586,38 +551,34 @@ button {
     z-index: 10;
     bottom: 20px;
     left: 50%;
-    transform: translate(-50%, 15px);
+    transform: translate(-50%,15px);
+    opacity: 0;
+    pointer-events: none;
     background: var(--green);
     color: #001b0a;
     font-size: 12px;
     font-weight: bold;
     padding: 11px 17px;
     border-radius: 9px;
-    opacity: 0;
-    pointer-events: none;
     transition: .2s;
 }
 
 .toast.show {
-    transform: translate(-50%, 0);
     opacity: 1;
+    transform: translate(-50%,0);
 }
 
 /* MOBILE */
 
-@media (max-width: 760px) {
-    body {
-        overflow: hidden;
-    }
-
+@media (max-width:760px) {
     .app {
         width: 100%;
         height: 100dvh;
-        min-height: 0;
         margin: 0;
+        min-height: 0;
         grid-template-columns: 1fr;
-        border-radius: 0;
         border: none;
+        border-radius: 0;
     }
 
     .sidebar {
@@ -626,10 +587,10 @@ button {
         top: 0;
         bottom: 0;
         left: 0;
-        width: 275px;
+        width: 270px;
         transform: translateX(-105%);
-        transition: transform .25s;
-        box-shadow: 15px 0 35px rgba(0,0,0,.45);
+        transition: .25s;
+        box-shadow: 15px 0 35px #0008;
     }
 
     .app.sidebar-open .sidebar {
@@ -638,8 +599,8 @@ button {
 
     .mobile-menu {
         display: block;
-        padding: 8px 11px;
         margin-right: 10px;
+        padding: 8px 11px;
         color: var(--green);
         background: var(--panel2);
         border: 1px solid var(--border);
@@ -648,32 +609,24 @@ button {
 
     .topbar {
         height: 62px;
-        padding: 0 13px;
-    }
-
-    .top-button {
-        padding: 8px;
+        padding: 0 12px;
     }
 
     .chat-area {
-        padding: 20px 14px;
+        padding: 20px 13px;
     }
 
     .composer-wrap {
-        padding: 12px 12px 10px;
+        padding: 12px 10px;
     }
 
     .suggestions {
         grid-template-columns: 1fr;
     }
-
-    .welcome p {
-        font-size: 12px;
-    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
+@media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after {
         animation-duration: .01ms !important;
         transition-duration: .01ms !important;
     }
@@ -688,6 +641,7 @@ button {
 <div class="app" id="app">
 
     <aside class="sidebar">
+
         <div class="brand">
             <div class="brand-logo">LA</div>
             <div>
@@ -706,33 +660,33 @@ button {
 
         <div class="sidebar-footer">
             <span class="status-dot"></span>
-            История хранится на этом устройстве
+            История этого устройства
         </div>
+
     </aside>
 
     <section class="main">
 
         <header class="topbar">
-            <div style="display:flex;align-items:center;min-width:0">
-                <button class="mobile-menu" id="menuBtn"
-                        aria-label="Открыть меню">☰</button>
 
+            <div style="display:flex;align-items:center">
+                <button class="mobile-menu" id="menuBtn">☰</button>
                 <div>
-                    <div class="top-title">LAZIZ AI <span style="color:var(--green)">●</span></div>
+                    <div class="top-title">LAZIZ AI <span style="color:#00ff66">●</span></div>
                     <div class="top-subtitle">Твой персональный AI Assistant</div>
                 </div>
             </div>
 
-            <div class="top-actions">
-                <button class="top-button" id="clearChatBtn">
-                    Очистить чат
-                </button>
-            </div>
+            <button class="top-button" id="clearChatBtn">
+                Очистить чат
+            </button>
+
         </header>
 
         <main class="chat-area" id="chatArea">
 
             <div class="welcome" id="welcome">
+
                 <div class="welcome-icon">✳</div>
 
                 <h1>Чем могу помочь?</h1>
@@ -752,7 +706,7 @@ button {
 
                     <button class="suggestion"
                             data-prompt="Помоги мне изучить Python">
-                        <strong>⌘ Изучение программирования</strong>
+                        <strong>⌘ Программирование</strong>
                         <span>Начни изучать Python</span>
                     </button>
 
@@ -765,10 +719,11 @@ button {
                     <button class="suggestion"
                             data-prompt="Помоги придумать идею для проекта">
                         <strong>✧ Новая идея</strong>
-                        <span>Найди вдохновение для проекта</span>
+                        <span>Найди вдохновение</span>
                     </button>
 
                 </div>
+
             </div>
 
             <div class="messages" id="messages" hidden></div>
@@ -778,34 +733,26 @@ button {
         <form class="composer-wrap" id="chatForm">
 
             <div class="composer">
+
                 <textarea
-                       id="question"
-        rows="1"
-        maxlength="4000"
-        placeholder="Напиши сообщение..."
-    ></textarea>
-
-    <button class="mic-button" id="micBtn"
-            type="button">
-        🎤
-    </button>
-
-    <button class="send-button" id="sendBtn"
-            type="submit">
-        ↑
-    </button>
-</div>
+                    id="question"
+                    rows="1"
+                    maxlength="4000"
+                    placeholder="Напиши сообщение..."
+                    aria-label="Сообщение"
+                ></textarea>
 
                 <button class="mic-button" id="micBtn"
-        type="button" aria-label="Голосовой ввод"
-        title="Голосовой ввод">
-    🎤
-</button>
+                        type="button" aria-label="Голосовой ввод"
+                        title="Голосовой ввод">
+                    🎤
+                </button>
 
                 <button class="send-button" id="sendBtn"
-                        type="submit" aria-label="Отправить сообщение">
+                        type="submit" aria-label="Отправить">
                     ↑
                 </button>
+
             </div>
 
             <div class="input-hint">
@@ -820,9 +767,8 @@ button {
 <div class="toast" id="toast"></div>
 
 <script>
-/* ------------------------------
-   ИСТОРИЯ И ДИАЛОГИ
------------------------------- */
+
+/* НАСТРОЙКИ */
 
 const STORAGE_KEY = "laziz_ai_conversations_v2";
 const CURRENT_KEY = "laziz_ai_current_v2";
@@ -834,20 +780,20 @@ let isSending = false;
 let toastTimer;
 
 const app = document.getElementById("app");
-const historyList = document.getElementById("historyList");
+const input = document.getElementById("question");
 const messagesBox = document.getElementById("messages");
 const welcome = document.getElementById("welcome");
+const historyList = document.getElementById("historyList");
 const chatArea = document.getElementById("chatArea");
-const input = document.getElementById("question");
 const sendBtn = document.getElementById("sendBtn");
+const micBtn = document.getElementById("micBtn");
 
-function makeId() {
-    return Date.now().toString(36) +
-           Math.random().toString(36).slice(2, 8);
-}
+
+/* УВЕДОМЛЕНИЯ */
 
 function showToast(message) {
     const toast = document.getElementById("toast");
+
     toast.textContent = message;
     toast.classList.add("show");
 
@@ -858,26 +804,50 @@ function showToast(message) {
     }, 2200);
 }
 
-function saveState() {
-    try {
-        localStorage.setItem(
-            STORAGE_KEY,
-            JSON.stringify(conversations)
-        );
 
-        localStorage.setItem(
-            CURRENT_KEY,
-            activeConversationId || ""
-        );
-    } catch (error) {
-        console.error("Ошибка сохранения:", error);
-        showToast("Не удалось сохранить историю браузера");
+/* ОЗВУЧИВАНИЕ ОТВЕТОВ */
+
+function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+        showToast("Браузер не поддерживает озвучивание");
+        return;
     }
+
+    window.speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(text);
+
+    utterance.lang = /[А-Яа-яЁё]/.test(text)
+        ? "ru-RU"
+        : "en-US";
+
+    utterance.rate = 1;
+    utterance.pitch = 1;
+
+    const voices = window.speechSynthesis.getVoices();
+
+    const voice = voices.find(v =>
+        v.lang.toLowerCase() === utterance.lang.toLowerCase()
+    );
+
+    if (voice) {
+        utterance.voice = voice;
+    }
+
+    window.speechSynthesis.speak(utterance);
+}
+
+
+/* СОЗДАНИЕ ДИАЛОГОВ */
+
+function makeId() {
+    return Date.now().toString(36) +
+        Math.random().toString(36).slice(2,8);
 }
 
 function getActiveConversation() {
-    return conversations.find(
-        c => c.id === activeConversationId
+    return conversations.find(c =>
+        c.id === activeConversationId
     );
 }
 
@@ -896,6 +866,29 @@ function createConversation() {
     renderAll();
 }
 
+
+/* СОХРАНЕНИЕ */
+
+function saveState() {
+    try {
+        localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(conversations)
+        );
+
+        localStorage.setItem(
+            CURRENT_KEY,
+            activeConversationId || ""
+        );
+    } catch (error) {
+        console.error("Ошибка сохранения:", error);
+        showToast("Не удалось сохранить историю");
+    }
+}
+
+
+/* ЗАГРУЗКА ИСТОРИИ */
+
 function loadState() {
     try {
         const saved = JSON.parse(
@@ -903,16 +896,16 @@ function loadState() {
         );
 
         if (Array.isArray(saved)) {
-            conversations = saved.filter(
-                c => c && c.id && Array.isArray(c.messages)
+            conversations = saved.filter(c =>
+                c && c.id && Array.isArray(c.messages)
             );
         }
     } catch (error) {
-        console.error("Ошибка чтения истории:", error);
         conversations = [];
     }
 
-    // Перенос старой истории из первой версии сайта
+    // Перенос старой истории
+
     if (conversations.length === 0) {
         try {
             const old = JSON.parse(
@@ -920,37 +913,34 @@ function loadState() {
             );
 
             if (Array.isArray(old) && old.length) {
-                const oldMessages = old.map(item => {
-                    const text = String(item.text || "");
-
-                    let role = "assistant";
-                    let content = text;
-
-                    if (text.startsWith("YOU: ")) {
-                        role = "user";
-                        content = text.slice(5);
-                    } else if (text.startsWith("LAZIZ AI: ")) {
-                        role = text.includes("Не удалось") ?
-                            "error" : "assistant";
-                        content = text.slice(10);
-                    }
-
-                    return {
-                        role,
-                        content,
-                        createdAt: Date.now()
-                    };
-                });
-
                 conversations.push({
                     id: makeId(),
                     title: "Старая переписка",
                     updatedAt: Date.now(),
-                    messages: oldMessages
+                    messages: old.map(item => {
+                        const text = String(item.text || "");
+
+                        let role = "assistant";
+                        let content = text;
+
+                        if (text.startsWith("YOU: ")) {
+                            role = "user";
+                            content = text.slice(5);
+                        } else if (text.startsWith("LAZIZ AI: ")) {
+                            role = "assistant";
+                            content = text.slice(10);
+                        }
+
+                        return {
+                            role,
+                            content,
+                            createdAt: Date.now()
+                        };
+                    })
                 });
             }
         } catch (error) {
-            console.error("Не удалось перенести историю:", error);
+            console.error("Старая история недоступна");
         }
     }
 
@@ -961,56 +951,56 @@ function loadState() {
     } else if (conversations.length) {
         activeConversationId = conversations[0].id;
     } else {
-        const conversation = {
-            id: makeId(),
-            title: "Новая беседа",
-            updatedAt: Date.now(),
-            messages: []
-        };
-
-        conversations.push(conversation);
-        activeConversationId = conversation.id;
+        createConversation();
     }
 
     saveState();
 }
+
+
+/* ОТРИСОВКА ИСТОРИИ */
 
 function renderHistory() {
     historyList.innerHTML = "";
 
     conversations
         .slice()
-        .sort((a, b) => b.updatedAt - a.updatedAt)
+        .sort((a,b) => b.updatedAt - a.updatedAt)
         .forEach(conversation => {
+
             const row = document.createElement("div");
             row.className = "history-item";
 
-            const openButton = document.createElement("button");
-            openButton.className = "history-open";
-            openButton.dataset.open = conversation.id;
+            const open = document.createElement("button");
+            open.className = "history-open";
+            open.textContent = "▤  " + conversation.title;
+            open.dataset.open = conversation.id;
 
             if (conversation.id === activeConversationId) {
-                openButton.classList.add("active");
+                open.classList.add("active");
             }
 
-            openButton.textContent = "▤  " + conversation.title;
+            const remove = document.createElement("button");
+            remove.className = "history-delete";
+            remove.textContent = "×";
+            remove.title = "Удалить беседу";
+            remove.dataset.delete = conversation.id;
 
-            const deleteButton = document.createElement("button");
-            deleteButton.className = "history-delete";
-            deleteButton.textContent = "×";
-            deleteButton.title = "Удалить беседу";
-            deleteButton.setAttribute("aria-label", "Удалить беседу");
-            deleteButton.dataset.delete = conversation.id;
-
-            row.append(openButton, deleteButton);
+            row.append(open, remove);
             historyList.appendChild(row);
         });
 }
 
+
+/* ОТРИСОВКА СООБЩЕНИЙ */
+
 function renderMessages() {
     const conversation = getActiveConversation();
-    const list = conversation ? conversation.messages : [];
-    
+
+    const list = conversation
+        ? conversation.messages
+        : [];
+
     welcome.hidden = list.length > 0;
     messagesBox.hidden = list.length === 0;
     messagesBox.innerHTML = "";
@@ -1021,8 +1011,10 @@ function renderMessages() {
 
         const avatar = document.createElement("div");
         avatar.className = "avatar";
-        avatar.textContent = message.role === "user" ?
-            "YOU" : message.role === "error" ? "!" : "LA";
+
+        avatar.textContent =
+            message.role === "user" ? "YOU" :
+            message.role === "error" ? "!" : "LA";
 
         const body = document.createElement("div");
         body.className = "message-body";
@@ -1032,8 +1024,11 @@ function renderMessages() {
 
         const name = document.createElement("span");
         name.className = "message-name";
-        name.textContent = message.role === "user" ?
-            "Ты" : message.role === "error" ? "Ошибка" : "LAZIZ AI";
+
+        name.textContent =
+            message.role === "user" ? "Ты" :
+            message.role === "error" ? "Ошибка" :
+            "LAZIZ AI";
 
         const time = document.createElement("span");
         time.className = "message-time";
@@ -1045,19 +1040,36 @@ function renderMessages() {
             minute: "2-digit"
         });
 
+        meta.append(name, time);
+
+        if (message.role === "assistant") {
+
+            const speak = document.createElement("button");
+            speak.className = "action-button";
+            speak.textContent = "🔊";
+            speak.title = "Прослушать ответ";
+
+            speak.addEventListener("click", () => {
+                speakText(message.content);
+            });
+
+            meta.appendChild(speak);
+        }
+
         const copy = document.createElement("button");
-        copy.className = "copy-button";
+        copy.className = "action-button";
         copy.textContent = "Копировать";
+
         copy.addEventListener("click", async () => {
             try {
                 await navigator.clipboard.writeText(message.content);
-                showToast("Текст скопирован");
+                showToast("Скопировано!");
             } catch (error) {
                 showToast("Не удалось скопировать");
             }
         });
 
-        meta.append(name, time, copy);
+        meta.appendChild(copy);
 
         const text = document.createElement("div");
         text.className = "message-text";
@@ -1065,19 +1077,29 @@ function renderMessages() {
 
         body.append(meta, text);
         row.append(avatar, body);
+
         messagesBox.appendChild(row);
     });
 
     chatArea.scrollTop = chatArea.scrollHeight;
 }
 
+
+/* ОБНОВЛЕНИЕ ЭКРАНА */
+
 function renderAll() {
     renderHistory();
     renderMessages();
 }
 
-function addMessage(role, content) {
-    const conversation = getActiveConversation();
+
+/* ДОБАВЛЕНИЕ СООБЩЕНИЯ */
+
+function addMessage(conversationId, role, content) {
+
+    const conversation = conversations.find(c =>
+        c.id === conversationId
+    );
 
     if (!conversation) return;
 
@@ -1089,29 +1111,40 @@ function addMessage(role, content) {
 
     conversation.updatedAt = Date.now();
 
-    if (role === "user" && conversation.title === "Новая беседа") {
-        conversation.title = content.slice(0, 27) +
+    if (
+        role === "user" &&
+        conversation.title === "Новая беседа"
+    ) {
+        conversation.title = content.slice(0,27) +
             (content.length > 27 ? "..." : "");
     }
 
     saveState();
-    renderAll();
+
+    if (conversationId === activeConversationId) {
+        renderAll();
+    }
 }
 
+
+/* УДАЛЕНИЕ БЕСЕДЫ */
+
 function deleteConversation(id) {
-    const conversation = conversations.find(c => c.id === id);
+    const conversation = conversations.find(c =>
+        c.id === id
+    );
 
     if (!conversation) return;
 
-    const confirmed = confirm(
-        "Удалить беседу «" + conversation.title + "»?"
+    if (!confirm("Удалить эту беседу?")) return;
+
+    conversations = conversations.filter(c =>
+        c.id !== id
     );
 
-    if (!confirmed) return;
-
-    conversations = conversations.filter(c => c.id !== id);
-
     if (activeConversationId === id) {
+        activeConversationId = null;
+
         if (conversations.length) {
             activeConversationId = conversations[0].id;
         } else {
@@ -1132,9 +1165,8 @@ function deleteConversation(id) {
     showToast("Беседа удалена");
 }
 
-/* ------------------------------
-   ОТПРАВКА СООБЩЕНИЙ
------------------------------- */
+
+/* АНИМАЦИЯ ОЖИДАНИЯ */
 
 function showTyping() {
     const row = document.createElement("div");
@@ -1148,22 +1180,27 @@ function showTyping() {
     const body = document.createElement("div");
     body.className = "message-body";
 
-    const label = document.createElement("div");
-    label.className = "message-name";
-    label.textContent = "LAZIZ AI думает";
+    const title = document.createElement("div");
+    title.className = "message-name";
+    title.textContent = "LAZIZ AI думает...";
 
     const typing = document.createElement("div");
     typing.className = "typing";
     typing.innerHTML = "<span></span><span></span><span></span>";
 
-    body.append(label, typing);
+    body.append(title, typing);
     row.append(avatar, body);
+
     messagesBox.appendChild(row);
 
     chatArea.scrollTop = chatArea.scrollHeight;
 }
 
+
+/* ОТПРАВКА ВОПРОСА НА СЕРВЕР */
+
 async function sendMessage() {
+
     if (isSending) return;
 
     const question = input.value.trim();
@@ -1174,17 +1211,22 @@ async function sendMessage() {
         createConversation();
     }
 
+    const conversationId = activeConversationId;
+
     isSending = true;
     sendBtn.disabled = true;
 
-    addMessage("user", question);
+    addMessage(conversationId, "user", question);
 
     input.value = "";
     input.style.height = "auto";
 
-    showTyping();
+    if (conversationId === activeConversationId) {
+        showTyping();
+    }
 
     try {
+
         const response = await fetch("/chat", {
             method: "POST",
             headers: {
@@ -1205,35 +1247,41 @@ async function sendMessage() {
             );
         }
 
-        if (typeof data.reply !== "string" || !data.reply.trim()) {
+        if (
+            typeof data.reply !== "string" ||
+            !data.reply.trim()
+        ) {
             throw new Error("Сервер не вернул ответ.");
         }
 
-        document.getElementById("typingMessage")?.remove();
-
-        addMessage("assistant", data.reply);
+        addMessage(
+            conversationId,
+            "assistant",
+            data.reply
+        );
 
     } catch (error) {
-        document.getElementById("typingMessage")?.remove();
 
         console.error("LAZIZ AI error:", error);
 
         addMessage(
+            conversationId,
             "error",
             "Не удалось получить ответ от AI.\n" +
-            (error.message || "Проверь подключение к серверу.")
+            (error.message || "Проверь соединение с сервером.")
         );
 
     } finally {
+
+        document.getElementById("typingMessage")?.remove();
+
         isSending = false;
         updateSendButton();
-        input.focus();
     }
 }
 
-function updateSendButton() {
-    sendBtn.disabled = isSending || !input.value.trim();
-}
+
+/* КНОПКА ОЧИСТКИ */
 
 function clearCurrentChat() {
     const conversation = getActiveConversation();
@@ -1243,7 +1291,7 @@ function clearCurrentChat() {
         return;
     }
 
-    if (!confirm("Очистить сообщения в этой беседе?")) return;
+    if (!confirm("Очистить эту беседу?")) return;
 
     conversation.messages = [];
     conversation.title = "Новая беседа";
@@ -1251,17 +1299,12 @@ function clearCurrentChat() {
 
     saveState();
     renderAll();
+
     showToast("Чат очищен");
 }
 
-/* ------------------------------
-   КНОПКИ И СОБЫТИЯ
------------------------------- */
-/* ------------------------------
-   ГОЛОСОВОЙ ВВОД
------------------------------- */
 
-const micBtn = document.getElementById("micBtn");
+/* ГОЛОСОВОЙ ВВОД */
 
 const SpeechRecognition =
     window.SpeechRecognition ||
@@ -1271,6 +1314,7 @@ let recognition = null;
 let isListening = false;
 
 if (SpeechRecognition) {
+
     recognition = new SpeechRecognition();
 
     recognition.lang = "ru-RU";
@@ -1284,19 +1328,24 @@ if (SpeechRecognition) {
         showToast("Говори, я слушаю...");
     };
 
-    recognition.onresult = (event) => {
+    recognition.onresult = event => {
+
         const transcript =
             event.results[0][0].transcript.trim();
 
         if (transcript) {
+
             input.value +=
                 (input.value ? " " : "") + transcript;
 
-            input.dispatchEvent(new Event("input"));
+            input.dispatchEvent(
+                new Event("input")
+            );
         }
     };
 
-    recognition.onerror = (event) => {
+    recognition.onerror = event => {
+
         if (event.error === "not-allowed") {
             showToast("Разреши доступ к микрофону");
         } else if (event.error === "no-speech") {
@@ -1313,6 +1362,7 @@ if (SpeechRecognition) {
     };
 
     micBtn.addEventListener("click", () => {
+
         if (isListening) {
             recognition.stop();
             return;
@@ -1326,9 +1376,16 @@ if (SpeechRecognition) {
     });
 
 } else {
+
     micBtn.disabled = true;
     micBtn.title = "Голосовой ввод не поддерживается";
-    showToast("Браузер не поддерживает голосовой ввод");
+}
+
+
+/* КНОПКИ И СОБЫТИЯ */
+
+function updateSendButton() {
+    sendBtn.disabled = isSending || !input.value.trim();
 }
 
 document.getElementById("chatForm").addEventListener(
@@ -1340,12 +1397,17 @@ document.getElementById("chatForm").addEventListener(
 );
 
 input.addEventListener("input", () => {
+
     input.style.height = "auto";
-    input.style.height = Math.min(input.scrollHeight, 130) + "px";
+
+    input.style.height =
+        Math.min(input.scrollHeight, 130) + "px";
+
     updateSendButton();
 });
 
 input.addEventListener("keydown", event => {
+
     if (event.key === "Enter" && !event.shiftKey) {
         event.preventDefault();
         sendMessage();
@@ -1367,19 +1429,25 @@ document.getElementById("clearChatBtn").addEventListener(
 );
 
 historyList.addEventListener("click", event => {
-    const deleteButton = event.target.closest("[data-delete]");
+
+    const deleteButton =
+        event.target.closest("[data-delete]");
 
     if (deleteButton) {
         deleteConversation(deleteButton.dataset.delete);
         return;
     }
 
-    const openButton = event.target.closest("[data-open]");
+    const openButton =
+        event.target.closest("[data-open]");
 
     if (openButton) {
+
         activeConversationId = openButton.dataset.open;
+
         saveState();
         renderAll();
+
         app.classList.remove("sidebar-open");
     }
 });
@@ -1392,16 +1460,18 @@ document.getElementById("menuBtn").addEventListener(
 );
 
 document.querySelectorAll("[data-prompt]").forEach(button => {
+
     button.addEventListener("click", () => {
+
         input.value = button.dataset.prompt;
+
         updateSendButton();
         input.focus();
     });
 });
 
-/* ------------------------------
-   MATRIX ANIMATION
------------------------------- */
+
+/* MATRIX АНИМАЦИЯ */
 
 const canvas = document.getElementById("matrix");
 const ctx = canvas.getContext("2d");
@@ -1410,11 +1480,14 @@ const chars = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const fontSize = 16;
 
 let drops = [];
-let animationFrame;
 let lastFrame = 0;
 
 function resizeMatrix() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
+
+    const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
 
     canvas.width = window.innerWidth * ratio;
     canvas.height = window.innerHeight * ratio;
@@ -1424,30 +1497,42 @@ function resizeMatrix() {
 
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-    const columns = Math.ceil(window.innerWidth / fontSize);
-    drops = Array(columns).fill(1);
+    drops = Array(
+        Math.ceil(window.innerWidth / fontSize)
+    ).fill(1);
 }
 
 function drawMatrix(timestamp) {
+
     if (timestamp - lastFrame > 55) {
+
         lastFrame = timestamp;
 
-        ctx.fillStyle = "rgba(0, 0, 0, 0.075)";
-        ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+        ctx.fillStyle = "rgba(0,0,0,.075)";
+        ctx.fillRect(
+            0, 0,
+            window.innerWidth,
+            window.innerHeight
+        );
 
         ctx.fillStyle = "#00ff66";
         ctx.font = fontSize + "px monospace";
 
         drops.forEach((y, index) => {
+
             const char = chars[
                 Math.floor(Math.random() * chars.length)
             ];
 
-            ctx.fillText(char, index * fontSize, y * fontSize);
+            ctx.fillText(
+                char,
+                index * fontSize,
+                y * fontSize
+            );
 
             if (
                 y * fontSize > window.innerHeight &&
-                Math.random() > 0.975
+                Math.random() > .975
             ) {
                 drops[index] = 0;
             }
@@ -1456,23 +1541,28 @@ function drawMatrix(timestamp) {
         });
     }
 
-    animationFrame = requestAnimationFrame(drawMatrix);
+    requestAnimationFrame(drawMatrix);
 }
 
 resizeMatrix();
+
 window.addEventListener("resize", resizeMatrix);
 
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    animationFrame = requestAnimationFrame(drawMatrix);
+if (
+    !window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches
+) {
+    requestAnimationFrame(drawMatrix);
 }
 
-/* ------------------------------
-   ЗАПУСК
------------------------------- */
+
+/* ЗАПУСК */
 
 loadState();
 renderAll();
 updateSendButton();
+
 </script>
 
 </body>
