@@ -537,6 +537,40 @@ button {
     opacity: .35;
     cursor: not-allowed;
     box-shadow: none;
+
+    .mic-button {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border: 1px solid rgba(0,255,102,.35);
+    border-radius: 10px;
+    background: #102319;
+    color: #00ff66;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.mic-button:hover {
+    background: #173c25;
+    box-shadow: 0 0 12px #00ff6633;
+}
+
+.mic-button.recording {
+    background: #ff4545;
+    color: white;
+    border-color: #ff4545;
+    animation: micPulse 1s infinite alternate;
+}
+
+.mic-button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+@keyframes micPulse {
+    from { box-shadow: 0 0 3px #ff4545; }
+    to { box-shadow: 0 0 18px #ff4545; }
+}
 }
 
 .input-hint {
@@ -745,12 +779,28 @@ button {
 
             <div class="composer">
                 <textarea
-                    id="question"
-                    rows="1"
-                    maxlength="4000"
-                    placeholder="Напиши сообщение..."
-                    aria-label="Твоё сообщение"
-                ></textarea>
+                       id="question"
+        rows="1"
+        maxlength="4000"
+        placeholder="Напиши сообщение..."
+    ></textarea>
+
+    <button class="mic-button" id="micBtn"
+            type="button">
+        🎤
+    </button>
+
+    <button class="send-button" id="sendBtn"
+            type="submit">
+        ↑
+    </button>
+</div>
+
+                <button class="mic-button" id="micBtn"
+        type="button" aria-label="Голосовой ввод"
+        title="Голосовой ввод">
+    🎤
+</button>
 
                 <button class="send-button" id="sendBtn"
                         type="submit" aria-label="Отправить сообщение">
@@ -1207,6 +1257,79 @@ function clearCurrentChat() {
 /* ------------------------------
    КНОПКИ И СОБЫТИЯ
 ------------------------------ */
+/* ------------------------------
+   ГОЛОСОВОЙ ВВОД
+------------------------------ */
+
+const micBtn = document.getElementById("micBtn");
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let recognition = null;
+let isListening = false;
+
+if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "ru-RU";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+        isListening = true;
+        micBtn.classList.add("recording");
+        micBtn.textContent = "■";
+        showToast("Говори, я слушаю...");
+    };
+
+    recognition.onresult = (event) => {
+        const transcript =
+            event.results[0][0].transcript.trim();
+
+        if (transcript) {
+            input.value +=
+                (input.value ? " " : "") + transcript;
+
+            input.dispatchEvent(new Event("input"));
+        }
+    };
+
+    recognition.onerror = (event) => {
+        if (event.error === "not-allowed") {
+            showToast("Разреши доступ к микрофону");
+        } else if (event.error === "no-speech") {
+            showToast("Речь не обнаружена");
+        } else {
+            showToast("Ошибка голосового ввода");
+        }
+    };
+
+    recognition.onend = () => {
+        isListening = false;
+        micBtn.classList.remove("recording");
+        micBtn.textContent = "🎤";
+    };
+
+    micBtn.addEventListener("click", () => {
+        if (isListening) {
+            recognition.stop();
+            return;
+        }
+
+        try {
+            recognition.start();
+        } catch (error) {
+            showToast("Попробуй ещё раз");
+        }
+    });
+
+} else {
+    micBtn.disabled = true;
+    micBtn.title = "Голосовой ввод не поддерживается";
+    showToast("Браузер не поддерживает голосовой ввод");
+}
 
 document.getElementById("chatForm").addEventListener(
     "submit",
